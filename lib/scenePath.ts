@@ -1,18 +1,32 @@
 import * as THREE from "three";
 
 /**
- * World positions of the four section nodes. The journey is a descent:
- * each node sits lower and deeper than the last.
+ * World positions of the journey waypoints — a zig-zagging descent.
+ * 6 nodes: hero, about, one per project (3), contact.
+ * Page layout mirrors this: 6 viewport-height screens, so node i sits at
+ * scroll progress i / (N - 1).
  */
 export const NODE_POSITIONS = [
   new THREE.Vector3(0, 0, 0), // hero
   new THREE.Vector3(7, -16, -10), // about
-  new THREE.Vector3(-8, -34, -18), // projects
-  new THREE.Vector3(0, -52, -26), // contact
+  new THREE.Vector3(-8, -34, -18), // project: Agent Ops
+  new THREE.Vector3(3, -48, -26), // project: TradePass
+  new THREE.Vector3(-6, -62, -32), // project: Copilote Business
+  new THREE.Vector3(0, -78, -40), // contact
 ];
 
-/** Accent color per section: cool → warm → violet close. */
-export const SECTION_COLORS = ["#38bdf8", "#5eead4", "#f59e0b", "#a78bfa"];
+/** Which logical page section each waypoint belongs to. */
+export const WAYPOINT_SECTION = [0, 1, 2, 2, 2, 3];
+
+/** Accent color per waypoint: cool open → warm project run → violet close. */
+export const SECTION_COLORS = [
+  "#38bdf8",
+  "#5eead4",
+  "#f59e0b",
+  "#fb923c",
+  "#fb7185",
+  "#a78bfa",
+];
 
 /** Camera waypoints: pulled back and slightly above each node, with
  *  varied lateral offsets so the path bends instead of running straight. */
@@ -20,6 +34,8 @@ const CAMERA_OFFSETS = [
   new THREE.Vector3(0, 0.4, 7.5),
   new THREE.Vector3(3, 1.4, 8),
   new THREE.Vector3(-3, 1.8, 8.5),
+  new THREE.Vector3(2.5, 1, 8),
+  new THREE.Vector3(-2.5, 1.6, 8.5),
   new THREE.Vector3(0, 0.6, 7.5),
 ];
 

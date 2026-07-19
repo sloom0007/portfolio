@@ -2,7 +2,10 @@
 
 import dynamic from "next/dynamic";
 import SmoothScroll from "@/components/SmoothScroll";
-import { SECTIONS } from "@/lib/useScrollStore";
+import Hero from "@/components/content/Hero";
+import About from "@/components/content/About";
+import Projects from "@/components/content/Projects";
+import Contact from "@/components/content/Contact";
 
 // Lazy-load the WebGL canvas client-side only — three.js can't render on the server.
 const ScrollScene = dynamic(() => import("@/components/ScrollScene"), {
@@ -14,17 +17,10 @@ export default function Home() {
     <SmoothScroll>
       <ScrollScene />
       <main className="relative z-10">
-        {SECTIONS.map((section) => (
-          <section
-            key={section}
-            id={section}
-            className="flex min-h-screen items-center justify-center"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-500">
-              {section}
-            </p>
-          </section>
-        ))}
+        <Hero />
+        <About />
+        <Projects />
+        <Contact />
       </main>
     </SmoothScroll>
   );

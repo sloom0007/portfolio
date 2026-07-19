@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { WAYPOINT_SECTION } from "@/lib/scenePath";
 
 export const SECTIONS = ["hero", "about", "projects", "contact"] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -17,13 +18,12 @@ export const useScrollStore = create<ScrollState>((set) => ({
   progress: 0,
   activeSection: 0,
   velocity: 0,
-  setScroll: (progress, velocity) =>
+  setScroll: (progress, velocity) => {
+    const waypoint = Math.round(progress * (WAYPOINT_SECTION.length - 1));
     set({
       progress,
       velocity,
-      activeSection: Math.min(
-        SECTIONS.length - 1,
-        Math.floor(progress * SECTIONS.length),
-      ),
-    }),
+      activeSection: WAYPOINT_SECTION[waypoint],
+    });
+  },
 }));

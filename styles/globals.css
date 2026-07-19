@@ -23,4 +23,33 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+
+  /* frosted panel keeping text legible over the moving 3D background */
+  .glass {
+    background: rgba(10, 12, 18, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@keyframes scroll-cue-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+.scroll-cue-spark {
+  animation: scroll-cue-fall 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }

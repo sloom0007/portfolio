@@ -124,14 +124,24 @@ function AboutNode({ accent }: { accent: string }) {
   );
 }
 
-/** PROJECTS — a network/graph cluster: nodes on a loose sphere, linked edges. */
-function ProjectsNode({ accent }: { accent: string }) {
+/** PROJECT — a network/graph cluster: nodes on a loose sphere, linked edges.
+ *  Each project gets its own seed so the three clusters are siblings,
+ *  not clones. */
+function ProjectNode({
+  accent,
+  seed = 42,
+  count = 22,
+}: {
+  accent: string;
+  seed?: number;
+  count?: number;
+}) {
   const group = useRef<THREE.Group>(null);
 
   const { points, edges } = useMemo(() => {
-    const rand = mulberry32(42);
+    const rand = mulberry32(seed);
     const pts: THREE.Vector3[] = [];
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < count; i++) {
       const dir = new THREE.Vector3(
         rand() * 2 - 1,
         rand() * 2 - 1,
@@ -156,7 +166,7 @@ function ProjectsNode({ accent }: { accent: string }) {
       new THREE.Float32BufferAttribute(linePositions, 3),
     );
     return { points: pts, edges: geo };
-  }, []);
+  }, [seed, count]);
 
   useFrame(({ clock }, delta) => {
     const t = clock.elapsedTime;
@@ -217,16 +227,28 @@ function ContactNode({ accent }: { accent: string }) {
   );
 }
 
-const NODES = [HeroNode, AboutNode, ProjectsNode, ContactNode];
-
 export default function NodeStructures() {
   return (
     <>
-      {NODES.map((Node, i) => (
-        <group key={i} position={NODE_POSITIONS[i]}>
-          <Node accent={SECTION_COLORS[i]} />
-        </group>
-      ))}
+      <group position={NODE_POSITIONS[0]}>
+        <HeroNode accent={SECTION_COLORS[0]} />
+      </group>
+      <group position={NODE_POSITIONS[1]}>
+        <AboutNode accent={SECTION_COLORS[1]} />
+      </group>
+      {/* Agent Ops is the flagship — densest cluster of the three */}
+      <group position={NODE_POSITIONS[2]}>
+        <ProjectNode accent={SECTION_COLORS[2]} seed={42} count={30} />
+      </group>
+      <group position={NODE_POSITIONS[3]}>
+        <ProjectNode accent={SECTION_COLORS[3]} seed={99} count={18} />
+      </group>
+      <group position={NODE_POSITIONS[4]}>
+        <ProjectNode accent={SECTION_COLORS[4]} seed={7} count={15} />
+      </group>
+      <group position={NODE_POSITIONS[5]}>
+        <ContactNode accent={SECTION_COLORS[5]} />
+      </group>
     </>
   );
 }
