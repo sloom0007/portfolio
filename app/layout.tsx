@@ -13,10 +13,32 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const DESCRIPTION =
+  "Max Belacel (Sloom) — 2nd-year student at ESI Algiers building agentic AI systems and full-stack products. One continuous 3D journey through the work.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Max Belacel — Portfolio",
-  description:
-    "A scroll-driven 3D portfolio — agentic AI systems and full-stack products.",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Max Belacel — Portfolio",
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Max Belacel — Portfolio",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Max Belacel — Portfolio",
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
+};
+
+export const viewport = {
+  themeColor: "#07080c",
 };
 
 export default function RootLayout({

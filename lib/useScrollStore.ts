@@ -11,6 +11,9 @@ interface ScrollState {
   activeSection: number;
   /** Lenis scroll velocity (px/frame, smoothed) */
   velocity: number;
+  /** True once the WebGL scene has rendered its first frame */
+  sceneReady: boolean;
+  setSceneReady: () => void;
   setScroll: (progress: number, velocity: number) => void;
 }
 
@@ -18,6 +21,8 @@ export const useScrollStore = create<ScrollState>((set) => ({
   progress: 0,
   activeSection: 0,
   velocity: 0,
+  sceneReady: false,
+  setSceneReady: () => set({ sceneReady: true }),
   setScroll: (progress, velocity) => {
     const waypoint = Math.round(progress * (WAYPOINT_SECTION.length - 1));
     set({

@@ -227,7 +227,12 @@ function ContactNode({ accent }: { accent: string }) {
   );
 }
 
-export default function NodeStructures() {
+export default function NodeStructures({
+  lowPower = false,
+}: {
+  lowPower?: boolean;
+}) {
+  const scale = lowPower ? 0.6 : 1;
   return (
     <>
       <group position={NODE_POSITIONS[0]}>
@@ -238,13 +243,25 @@ export default function NodeStructures() {
       </group>
       {/* Agent Ops is the flagship — densest cluster of the three */}
       <group position={NODE_POSITIONS[2]}>
-        <ProjectNode accent={SECTION_COLORS[2]} seed={42} count={30} />
+        <ProjectNode
+          accent={SECTION_COLORS[2]}
+          seed={42}
+          count={Math.round(30 * scale)}
+        />
       </group>
       <group position={NODE_POSITIONS[3]}>
-        <ProjectNode accent={SECTION_COLORS[3]} seed={99} count={18} />
+        <ProjectNode
+          accent={SECTION_COLORS[3]}
+          seed={99}
+          count={Math.round(18 * scale)}
+        />
       </group>
       <group position={NODE_POSITIONS[4]}>
-        <ProjectNode accent={SECTION_COLORS[4]} seed={7} count={15} />
+        <ProjectNode
+          accent={SECTION_COLORS[4]}
+          seed={7}
+          count={Math.round(15 * scale)}
+        />
       </group>
       <group position={NODE_POSITIONS[5]}>
         <ContactNode accent={SECTION_COLORS[5]} />

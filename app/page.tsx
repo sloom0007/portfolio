@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import SmoothScroll from "@/components/SmoothScroll";
+import Loader from "@/components/Loader";
 import Hero from "@/components/content/Hero";
 import About from "@/components/content/About";
 import Projects from "@/components/content/Projects";
@@ -15,6 +16,7 @@ const ScrollScene = dynamic(() => import("@/components/ScrollScene"), {
 export default function Home() {
   return (
     <SmoothScroll>
+      <Loader />
       <ScrollScene />
       <main className="relative z-10">
         <Hero />

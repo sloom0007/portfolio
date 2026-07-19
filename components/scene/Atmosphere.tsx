@@ -22,11 +22,12 @@ function mulberry32(seed: number) {
  * a faint line tracing the journey path, and a sparse particle field
  * scattered along the whole route (fog fades the distant ones).
  */
-export default function Atmosphere() {
+export default function Atmosphere({ lowPower = false }: { lowPower?: boolean }) {
   const points = useRef<THREE.Points>(null);
 
   const pathPoints = useMemo(() => targetCurve.getPoints(120), []);
 
+  const perSegment = lowPower ? 50 : 140;
   const particleGeometry = useMemo(() => {
     const rand = mulberry32(1337);
     const positions: number[] = [];
@@ -34,7 +35,7 @@ export default function Atmosphere() {
     for (let s = 0; s < NODE_POSITIONS.length - 1; s++) {
       const a = NODE_POSITIONS[s];
       const b = NODE_POSITIONS[s + 1];
-      for (let i = 0; i < 140; i++) {
+      for (let i = 0; i < perSegment; i++) {
         const t = rand();
         const spread = 7 + rand() * 6;
         positions.push(
@@ -50,7 +51,7 @@ export default function Atmosphere() {
       new THREE.Float32BufferAttribute(positions, 3),
     );
     return geo;
-  }, []);
+  }, [perSegment]);
 
   useFrame(({ clock }) => {
     if (points.current) {
