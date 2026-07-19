@@ -20,12 +20,12 @@ export default async function QRPage() {
   const svg = await QRCode.toString(SITE_URL, {
     type: "svg",
     errorCorrectionLevel: "M",
-    margin: 2,
+    margin: 4,
     color: { dark: "#07080c", light: "#e8eaf0" },
   });
   const png = await QRCode.toDataURL(SITE_URL, {
     errorCorrectionLevel: "M",
-    margin: 2,
+    margin: 4,
     width: 1024,
     color: { dark: "#07080c", light: "#e8eaf0" },
   });

@@ -14,7 +14,7 @@ if (!url) {
 
 const opts = {
   errorCorrectionLevel: "M",
-  margin: 2,
+  margin: 4,
   color: { dark: "#07080c", light: "#e8eaf0" },
 };
 
