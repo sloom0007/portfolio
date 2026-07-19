@@ -1,48 +1,30 @@
 "use client";
 
-import { useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import type { Mesh } from "three";
-import { useScrollStore } from "@/lib/useScrollStore";
-
-/**
- * Placeholder object proving the scroll → 3D pipeline works end to end.
- * Rotation and position are driven directly by scroll progress from the
- * Zustand store, read inside useFrame (no React re-renders per scroll tick).
- */
-function PlaceholderIcosahedron() {
-  const mesh = useRef<Mesh>(null);
-
-  useFrame(() => {
-    if (!mesh.current) return;
-    const { progress, velocity } = useScrollStore.getState();
-    mesh.current.rotation.x = progress * Math.PI * 4;
-    mesh.current.rotation.y = progress * Math.PI * 2 + velocity * 0.02;
-    mesh.current.position.y = -progress * 4;
-    mesh.current.position.z = progress * 2;
-  });
-
-  return (
-    <mesh ref={mesh}>
-      <icosahedronGeometry args={[1.6, 1]} />
-      <meshBasicMaterial color="#7dd3fc" wireframe />
-    </mesh>
-  );
-}
+import { Canvas } from "@react-three/fiber";
+import CameraRig from "@/components/scene/CameraRig";
+import NodeStructures from "@/components/scene/NodeStructures";
+import Atmosphere from "@/components/scene/Atmosphere";
 
 /**
  * Full-viewport fixed canvas behind all page content. Content scrolls in
- * normal document flow on top; the canvas stays fixed and reacts to scroll.
+ * normal document flow on top; the camera travels a spline through the
+ * node structures, driven by scroll progress. Fog swallows distant nodes
+ * so the current one is always the visual focus.
  */
 export default function ScrollScene() {
   return (
     <div className="fixed inset-0 z-0" aria-hidden>
       <Canvas
-        camera={{ position: [0, 0, 6], fov: 50 }}
+        camera={{ position: [0, 0.4, 7.5], fov: 55, near: 0.1, far: 60 }}
         gl={{ antialias: true, alpha: false }}
+        dpr={[1, 2]}
       >
         <color attach="background" args={["#07080c"]} />
-        <PlaceholderIcosahedron />
+        <fog attach="fog" args={["#07080c", 6, 26]} />
+        <ambientLight intensity={0.15} />
+        <CameraRig />
+        <NodeStructures />
+        <Atmosphere />
       </Canvas>
     </div>
   );
