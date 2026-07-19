@@ -16,7 +16,7 @@ export default function Contact() {
           <h2 className="text-3xl font-semibold tracking-tight text-neutral-50 sm:text-4xl">
             Let&apos;s build something.
           </h2>
-          <div className="mt-8 flex items-center justify-center gap-6">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <a
               href="https://github.com/sloom0007"
               target="_blank"
@@ -25,7 +25,12 @@ export default function Contact() {
             >
               GitHub · sloom0007
             </a>
-            {/* TODO: add email + socials before deploying (see build plan) */}
+            <a
+              href="mailto:oi_belacel@esi.dz"
+              className="rounded-full border border-white/15 bg-white/5 px-6 py-2.5 font-mono text-xs tracking-[0.15em] text-neutral-200 transition-colors hover:border-violet-300/40 hover:text-violet-200"
+            >
+              oi_belacel@esi.dz
+            </a>
           </div>
         </div>
         <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.3em] text-neutral-600">
