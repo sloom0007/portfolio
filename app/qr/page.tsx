@@ -48,9 +48,12 @@ export default async function QRPage() {
         </div>
       </div>
 
-      <p className="max-w-xs text-center font-mono text-[10px] uppercase tracking-[0.3em] text-neutral-500">
-        {SITE_URL.replace(/^https?:\/\//, "")}
-      </p>
+      <a
+        href={SITE_URL}
+        className="max-w-full break-all text-center font-mono text-sm text-sky-300 underline decoration-sky-300/40 underline-offset-4 transition-colors hover:text-sky-200"
+      >
+        {SITE_URL}
+      </a>
 
       <div className="flex gap-4">
         <a
