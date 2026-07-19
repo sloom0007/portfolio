@@ -47,10 +47,10 @@ export default function About() {
               About
             </p>
             <p className="text-base leading-relaxed text-neutral-300">
-              2CP (2nd-year preparatory cycle) student at ESI Algiers. Active in
-              GDG Algiers and ESI&apos;s AI Club. Currently in DSIP4, a 6-week
-              intensive data science program run by MajesEye in partnership
-              with Djezzy.
+              2CP (2nd-year preparatory cycle) student at ESI Algiers. AI dev
+              member at CSE Club, active in GDG Algiers and ESI&apos;s AI Club.
+              Currently in DSIP4, a 6-week intensive data science program run
+              by MajesEye in partnership with Djezzy.
             </p>
           </div>
         </Reveal>

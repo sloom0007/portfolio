@@ -1,7 +1,7 @@
 import QRCode from "qrcode";
 
 export const metadata = {
-  title: "QR — Max Belacel",
+  title: "QR — Belacel Islem",
   robots: { index: false },
 };
 
@@ -36,7 +36,7 @@ export default async function QRPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-6">
       <p className="font-mono text-xs uppercase tracking-[0.5em] text-neutral-400">
-        Max Belacel
+        Belacel Islem
       </p>
 
       <div className="rounded-2xl border border-sky-300/25 p-3">
@@ -55,14 +55,14 @@ export default async function QRPage() {
       <div className="flex gap-4">
         <a
           href={png}
-          download="max-belacel-portfolio-qr.png"
+          download="belacel-islem-portfolio-qr.png"
           className="rounded-full border border-white/15 bg-white/5 px-5 py-2 font-mono text-xs uppercase tracking-[0.25em] text-neutral-200 transition-colors hover:border-sky-300/40 hover:text-sky-200"
         >
           Download PNG
         </a>
         <a
           href={svgDataUrl}
-          download="max-belacel-portfolio-qr.svg"
+          download="belacel-islem-portfolio-qr.svg"
           className="rounded-full border border-white/15 bg-white/5 px-5 py-2 font-mono text-xs uppercase tracking-[0.25em] text-neutral-200 transition-colors hover:border-sky-300/40 hover:text-sky-200"
         >
           Download SVG

@@ -10,7 +10,7 @@ export default function Hero() {
     >
       <Reveal className="max-w-3xl text-center">
         <p className="mb-4 font-mono text-xs uppercase tracking-[0.4em] text-sky-300/70">
-          Max Belacel · aka Sloom
+          Belacel Islem · aka Sloom
         </p>
         <h1 className="text-4xl font-semibold leading-tight tracking-tight text-neutral-50 sm:text-6xl">
           Building agentic AI systems

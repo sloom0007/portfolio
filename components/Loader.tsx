@@ -20,7 +20,7 @@ export default function Loader() {
           aria-label="Loading"
         >
           <p className="font-mono text-xs uppercase tracking-[0.5em] text-neutral-400">
-            Max Belacel
+            Belacel Islem
           </p>
           <div className="mt-6 h-px w-40 overflow-hidden bg-white/10">
             <motion.span

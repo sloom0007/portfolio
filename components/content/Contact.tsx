@@ -29,7 +29,7 @@ export default function Contact() {
           </div>
         </div>
         <p className="mt-12 font-mono text-[10px] uppercase tracking-[0.3em] text-neutral-600">
-          Max Belacel — {new Date().getFullYear()}
+          Belacel Islem — {new Date().getFullYear()}
         </p>
       </Reveal>
     </section>
